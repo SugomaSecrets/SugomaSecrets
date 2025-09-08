@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>SugomaSecrets</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #fff176, #ffd54f, #ffb300);
+      font-family: Arial, sans-serif;
+      transition: background 0.5s ease;
+    }
+    #password-label {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    #password {
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      outline: none;
+      text-align: center;
+    }
+    #submit-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      background: #ff9800;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #submit-btn:hover {
+      background: #f57c00;
+    }
+    #easter-egg {
+      display: none;
+      font-size: 2em;
+      font-weight: bold;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div id="password-label">Пароль</div>
+  <input type="password" id="password" placeholder="Введите пароль">
+  <button id="submit-btn">OK</button>
+  <div id="easter-egg">пасхалка</div>
+
+  <script>
+    const button = document.getElementById('submit-btn');
+    const input = document.getElementById('password');
+    const easterEgg = document.getElementById('easter-egg');
+
+    button.addEventListener('click', () => {
+      if (input.value === "123456789") {
+        document.body.style.background = "green";
+        input.style.display = "none";
+        button.style.display = "none";
+        document.getElementById('password-label').style.display = "none";
+        easterEgg.style.display = "block";
+      } else {
+        alert("Неверный пароль!");
+      }
+    });
+  </script>
+</body>
+</html>
